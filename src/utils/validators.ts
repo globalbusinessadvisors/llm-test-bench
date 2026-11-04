@@ -80,7 +80,7 @@ const evaluationConfigSchema = z.object({
       'toxicity',
       'pii-detection',
       'custom',
-    ])
+    ]),
   ),
   referenceText: z.string().optional(),
   context: z.array(z.string()).optional(),
@@ -137,7 +137,8 @@ export function validateEvaluationConfig(config: unknown): asserts config is Eva
  * @returns True if valid, false otherwise
  */
 export function isValidModel(model: string): boolean {
-  return model.length > 0 && /^[a-z0-9-_.]+$/i.test(model);
+  // Provider IDs may contain namespace separators and version tags, but no empty segments.
+  return model.length > 0 && /^[a-z0-9_.-]+(?:[/:][a-z0-9_.-]+)*$/i.test(model);
 }
 
 /**

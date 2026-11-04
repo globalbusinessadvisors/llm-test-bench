@@ -1,0 +1,20 @@
+name: Native Rust Model Spec Contract
+on:
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-parser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 20.19.5
+      - name: Compile and execute production parser contract
+        run: |
+          node scripts/probe-rust-model-specs.mjs . --fetch > "$RUNNER_TEMP/model-spec-result.json"
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/model-spec-result.json")); if(r.holdout.length!==7||r.anchor.length!==8||![...r.holdout,...r.anchor].every(Boolean))process.exit(1); console.log("7 holdouts and 8 anchors passed")'
