@@ -1,0 +1,4 @@
+{
+  "required": {"fullRustWorkspace":false,"coverage":false,"allSecurityAudits":false,"allCiApprovals":false,"rufloAgentExecution":false},
+  "evidence": {"fullRustWorkspace":"Bounded baseline cargo test did not complete", "coverage":"Existing global coverage gate not validated", "allSecurityAudits":"Full audit incomplete", "allCiApprovals":"Required checks not all green", "rufloAgentExecution":"Actual worker returned No LLM provider configured"}
+}
