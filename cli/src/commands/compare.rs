@@ -155,17 +155,26 @@ fn parse_model_specs(models: &[String]) -> Result<Vec<(String, String)>> {
     let mut specs = Vec::new();
 
     for model in models {
-        let parts: Vec<&str> = model.split(':').collect();
-        if parts.len() != 2 {
+        let (provider, model_name) = model.split_once(':').ok_or_else(|| {
+            anyhow::anyhow!(
+                "Invalid model specification: '{}'. Expected format: provider:model",
+                model
+            )
+        })?;
+        let valid_segment = |segment: &str| {
+            !segment.is_empty()
+                && segment
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'.' | b'-'))
+        };
+        if !valid_segment(provider) || !model_name.split(['/', ':']).all(valid_segment) {
             anyhow::bail!(
                 "Invalid model specification: '{}'. Expected format: provider:model",
                 model
             );
         }
 
-        let provider = parts[0].to_string();
-        let model_name = parts[1].to_string();
-        specs.push((provider, model_name));
+        specs.push((provider.to_string(), model_name.to_string()));
     }
 
     Ok(specs)
@@ -607,6 +616,25 @@ mod tests {
         let models = vec!["invalid-spec".to_string()];
         let result = parse_model_specs(&models);
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_parse_model_specs_preserves_namespace_and_tag() {
+        let specs = parse_model_specs(&[
+            "ollama:llama3.2:3b".to_string(),
+            "together:namespace/model:tag".to_string(),
+        ])
+        .unwrap();
+        assert_eq!(specs[0], ("ollama".to_string(), "llama3.2:3b".to_string()));
+        assert_eq!(specs[1], ("together".to_string(), "namespace/model:tag".to_string()));
+    }
+
+    #[test]
+    fn test_parse_model_specs_rejects_malformed_segments() {
+        for input in [":model", "openai:", "openai:model name", "openai:model\n",
+            "openai:model;command", "openai:model::tag", "openai:/model"] {
+            assert!(parse_model_specs(&[input.to_string()]).is_err(), "{input}");
+        }
     }
 
     #[test]

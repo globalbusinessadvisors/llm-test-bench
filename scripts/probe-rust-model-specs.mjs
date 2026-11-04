@@ -17,7 +17,11 @@ const dir=mkdtempSync(join(tmpdir(),'testbench-rust-probe-'));mkdirSync(join(dir
 writeFileSync(join(dir,'Cargo.toml'),'[package]\nname="testbench-real-parser-probe"\nversion="0.0.0"\nedition="2021"\n[dependencies]\nanyhow="=1.0.100"\n');
 writeFileSync(join(dir,'src/main.rs'),'use anyhow::Result;\n'+native+'\nfn main(){let results=vec!['+checks.join(',')+'];println!("{:?}",results);}\n');
 const run=args=>{const r=spawnSync('cargo',[...args,'--manifest-path',join(dir,'Cargo.toml')],{encoding:'utf8',timeout:30000,maxBuffer:3000000});if(r.status!==0)throw Error(JSON.stringify({args,status:r.status,error:r.error?.message,stderr:r.stderr}));return r;};
-run(['generate-lockfile','--offline']);
+const fetch=process.argv.includes('--fetch');
+run(['generate-lockfile',...(fetch?[]:['--offline'])]);
+const lock=readFileSync(join(dir,'Cargo.lock'),'utf8');
+if(!lock.includes('a23eb6b1614318a8071c9b2521f36b424b2c83db5eb3a0fead4a6c0809af6e61'))throw Error('Pinned anyhow checksum missing');
+if(fetch)run(['fetch','--locked']);
 const r=run(['run','--locked','--offline','--quiet']);
 const bits=JSON.parse(r.stdout.trim());
 console.log(JSON.stringify({holdout:bits.slice(0,contract.holdout.length),anchor:bits.slice(contract.holdout.length),nativeSource:native,scope:contract.scope}));
