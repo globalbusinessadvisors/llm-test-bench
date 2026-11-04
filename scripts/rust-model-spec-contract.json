@@ -1,0 +1,8 @@
+{
+  "baseline": "ca4e93dbe8fb8f9e81ebc0c97cafc34deaf5a4cb",
+  "scope": "Native production Rust parse_model_specs function compiled verbatim with the real pinned anyhow crate; not full CLI/provider execution",
+  "holdout": [["ollama:llama3.2:3b",["ollama","llama3.2:3b"]],["together:namespace/model:tag",["together","namespace/model:tag"]],[":model",null],["openai:",null],["openai:model name",null],["openai:model\n",null],["openai:model;command",null]],
+  "anchor": [["openai:gpt-4",["openai","gpt-4"]],["anthropic:claude-3.5-sonnet",["anthropic","claude-3.5-sonnet"]],["together:org/model",["together","org/model"]],["local:model_name",["local","model_name"]],["",null],["gpt-4",null],["openai:model::tag",null],["openai:model:tag:",null]],
+  "acceptance": {"holdouts":7,"anchors":8,"preserveExistingAssertions":true,"fullRustNodeAuditCoverageCiApprovalsAndRufloRequiredForMerge":true},
+  "bounds": {"generations":1,"children":1,"concurrency":1,"riskBudget":0}
+}
