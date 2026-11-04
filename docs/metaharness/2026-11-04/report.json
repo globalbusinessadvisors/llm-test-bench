@@ -1,0 +1,188 @@
+{
+  "date": "2026-11-04",
+  "repository": "LLM-Dev-Ops/test-bench",
+  "pr": 24,
+  "status": {
+    "implementation": "EXECUTED",
+    "nativeComponent": "VALIDATED",
+    "fullAcceptance": "BLOCKED",
+    "merged": false,
+    "darwin": "BLOCKED_TIMEOUT_NOT_NO_IMPROVEMENT"
+  },
+  "baselineSource": "ca4e93dbe8fb8f9e81ebc0c97cafc34deaf5a4cb",
+  "frozenFixture": "d307aaba9febaf324147719a79528683b0c5536e",
+  "candidate": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+  "main": "4d58c46426fe085d25fef3fcb35fa5e2cce83b30",
+  "change": "Rust comparison parser splits only once at the provider delimiter, preserves model namespace/tag suffixes, rejects empty/whitespace/shell-metacharacter segments. Existing Rust tests preserved and two unit fixtures added; full CLI unit execution is not claimed.",
+  "frozenContract": "scripts/rust-model-spec-contract.json; baseline native probe executed before parser changes; native harness extracts production function verbatim and uses real anyhow =1.0.100 with project checksum a23eb6b1614318a8071c9b2521f36b424b2c83db5eb3a0fead4a6c0809af6e61. Candidate --fetch is public pinned-crate bootstrap only, no changed fixture expectations.",
+  "scope": "Native Rust production parser component, NOT complete CLI/provider integration or inference availability. No mocks or replacement parser. Workspace checks are independent and do not inherit probe success.",
+  "measurements": {
+    "holdouts": {
+      "baseline": 0,
+      "candidate": 7,
+      "total": 7
+    },
+    "anchors": {
+      "baseline": 8,
+      "candidate": 8,
+      "total": 8
+    },
+    "benchmark": {
+      "d307aaba9febaf324147719a79528683b0c5536e": {
+        "medianMs": 757.7188459999998,
+        "holdouts": 0,
+        "anchors": 40
+      },
+      "1faca92c0313af326912cd1b39566d2b97fb7b31": {
+        "medianMs": 825.6874560000001,
+        "holdouts": 35,
+        "anchors": 40
+      }
+    },
+    "benchmarkLimit": "Five alternating native compile/process trials. No speedup/throughput claim; candidate median is higher. All samples retained.",
+    "sdk": {
+      "baselinePassed": 455,
+      "candidatePassed": 455,
+      "baselineSkipped": 31,
+      "candidateSkipped": 31,
+      "lostPassingNames": [],
+      "skipSetsIdentical": true
+    },
+    "coverage": {
+      "lines": 42.01,
+      "statements": 42.01,
+      "functions": 52.29,
+      "branches": 69.32,
+      "unchangedRequiredThreshold": 80,
+      "exit": 1
+    },
+    "rust": {
+      "baselineWorkspaceTests": 124,
+      "candidateWorkspaceTests": 124,
+      "workspaceBuild": 124,
+      "strictWorkspaceClippy": 124,
+      "format": 1,
+      "vulnerabilityFindings": 77,
+      "advisorySnapshot": "6c5fedf8ff03c485ed674d8f941e0180f3f72d70",
+      "snapshotDate": "2026-11-03",
+      "advisoryNetworkRefresh": false
+    },
+    "npm": {
+      "fullAudit": 124,
+      "fullAuditResult": "Unavailable, timeout, not zero",
+      "hostedInstallFindings": 40,
+      "hostedProductionAudit": {
+        "total": 9,
+        "moderate": 6,
+        "high": 3
+      }
+    },
+    "integration": {
+      "exit": 1,
+      "result": "No test files found; hosted conditional integration-job success is not execution proof"
+    },
+    "sdkBuild": 0,
+    "lint": 0,
+    "typecheck": 0,
+    "formatCheck": 0
+  },
+  "toolVersions": {
+    "ruflo": "3.56.3",
+    "transformers": "4.3.1",
+    "metaharness": "0.4.2",
+    "darwin": "0.10.3",
+    "flywheel": "0.1.12",
+    "upstreamDocs": "2f415bf47a7beb36f6a43c24e85a509acedf9ebb"
+  },
+  "actualCommands": {
+    "native": "node scripts/probe-rust-model-specs.mjs ROOT [--fetch]",
+    "flywheel": "node /tmp/testbench-nov04-evidence/scripts/evaluate-rust-model-specs.mjs /tmp/testbench-nov04-baseline /tmp/testbench-nov04 /home/ruv/.local/share/llm-dev-ops-tools /tmp/testbench4-flywheel.json",
+    "darwin": "timeout --kill-after=3 35 /home/ruv/.local/share/llm-dev-ops-tools/node_modules/.bin/metaharness-darwin evolve . --generations 1 --children 1 --concurrency 1 --seed 2026110408 --risk-budget 0 --sandbox real --mutator deterministic",
+    "meta": "/home/ruv/.local/share/llm-dev-ops-tools/node_modules/.bin/metaharness score . --json",
+    "sdk": [
+      "npm ci --ignore-scripts --no-audit --no-fund",
+      "npm run build:all",
+      "npm test -- --reporter=json --outputFile=/tmp/testbench4-candidate-tests.json",
+      "npm run lint",
+      "npm run typecheck",
+      "npm run format:check",
+      "npm run test:coverage",
+      "timeout 30 npm audit --json",
+      "timeout --kill-after=3 20 npm run test:integration"
+    ],
+    "rust": [
+      "timeout --kill-after=3 35 cargo test --workspace --locked -j2",
+      "timeout --kill-after=3 20 cargo build --workspace --locked -j2",
+      "timeout --kill-after=3 20 cargo clippy --workspace --locked -j2 -- -D warnings",
+      "cargo fmt --all -- --check",
+      "timeout --kill-after=3 8 cargo audit --no-fetch --json"
+    ],
+    "ruflo": "node /home/ruv/.local/share/llm-dev-ops-tools/node_modules/ruflo/bin/ruflo.js swarm init --topology hierarchical --max-agents 1 --auto-scale false --with-permissions strict --format json"
+  },
+  "optimization": {
+    "darwinExit": 124,
+    "darwinResult": "Timed out before completed scoring, no NO_IMPROVEMENT claim. Real substrate warning retained; no mock or new paid model route used.",
+    "flywheelExit": 0,
+    "flywheelResult": "Full acceptance REJECTED safety_regressed; verified improvements 0, root retained. The regression flag fails closed on incomplete security/coverage/workspace/CI/Ruflo gates, not a claim native parser worsened.",
+    "replay": {
+      "pass": true,
+      "checks": {
+        "receipts": true,
+        "reachesRoot": true,
+        "contiguousParents": true,
+        "allPromoted": true,
+        "gateUnchanged": true,
+        "gateReExecutes": true,
+        "allCommitsReceipts": true,
+        "sealedFieldsAuthentic": true
+      },
+      "failures": [],
+      "chainSummary": "gen0(root)"
+    },
+    "costAxes": "Neutral zero gate values, not measured costs or actual no-op rates",
+    "inverse": "Signed lineage includes exact parent compare.rs bytes and sha256"
+  },
+  "orchestration": {
+    "coordinator": "swarm-1793797769602-cnoc9e",
+    "worker": "testbench-nov04-verifier",
+    "actualWorkerResult": "No LLM provider configured",
+    "workerTerminated": true,
+    "implementation": "Direct Codex; no delegated implementation claim. CLAUDE.md's Claude Code Task tool is unavailable; no substitute coordination record counted as execution.",
+    "learning": "Actual offline-exec.py with local preload; real 384-dimensional MiniLM, pinned revision751bff37182d3f1213fa05d7196b954e230abad9, remote loading disabled. learningUpdates.available/outcomePersisted, feedback.recorded, trajectory.recorded all true; two feedback updates. Actual EPERM IPv4/IPv6 and child tests passed. No hash fallback or project data sent to Hugging Face."
+  },
+  "recovery": {
+    "checkout": "6454d374a939f2b5f94709b6909f4251b7204252",
+    "currentUpstream": "83c4850c04d6243c1f700ec4a6a0e406a7d7198a",
+    "bootstrap": "Initial wake command timeout, no execution proof; current bootstrap retried and exited0; pkg-config OpenSSL3.0.13 verified before actual locked tests. No assumed repair."
+  },
+  "ci": {
+    "native": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050355",
+    "nativeResult": "SUCCESS; actual 7 holdouts and8 anchors executed",
+    "mainWorkflow": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+    "mainResult": "Node18/20/22, package build, lint, types, formatting pass; coverage, production audit and aggregate fail. Release/security workflow failures retained, not waived."
+  },
+  "coverage": {
+    "repositoryCount": 58,
+    "openPrCount": 157,
+    "installation": 168979216,
+    "pagination": "offset0=58;offset100=0; open PR100/page until short page per repository",
+    "readGaps": 0,
+    "worked": [
+      "test-bench"
+    ],
+    "deferredImplementationCount": 57,
+    "inspectionScope": "Every main SHA/latestCI/root instruction-manifest inventory/openPR page refreshed. Only selected repository received deep source validation. Test-bench selected as oldest recent deferred PR after shield/simulator.",
+    "ledger": "coverage.json"
+  },
+  "safeguards": {
+    "conflicts": false,
+    "mainUnchanged": true,
+    "merge": "NONE; full gates and required approvals not satisfied; no bypass or force push",
+    "git": "Connected API expected-SHA leases and exact shell fetch/fast-forward verified. Shell write authentication not inferred.",
+    "architecture": "Rust core/TypeScript integration retained; no GCP resource, IAM/environment-secret, database, RuVector/Postgres schema, deployment, package publishing or paid provisioning changes",
+    "memory": "Core-memory task guidance empty/unscreened; no unseen lesson adopted. Visible architecture guidance mapped to Rust-only parser correction. Authorized record_outcome accepted actual blocked result.",
+    "isolation": "Atomic claim and one writer per isolated worktree; no older active branch/worktree overwritten."
+  },
+  "rollback": "Revert source commit1faca92 on a new branch, rebuild/retest/replay, retain fixture/evidence history. Signed inverse restores exact parent compare.rs. It restores tag rejection and permissive malformed values; no deployed-data rollback performed. No force reset.",
+  "evidenceNote": "This evidence branch descends from the tested source; its own commit is not claimed as the tested application head. Full native receipts, all timing samples, inverse bytes and raw results retained separately."
+}

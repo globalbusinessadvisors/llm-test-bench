@@ -1,0 +1,7 @@
+note: --sandbox real (the default) scores variants by this repo's own test
+command, which cannot distinguish between mutated harness surfaces — every
+variant will score identically and evolution will not converge on anything
+(see README "The evaluation substrate", ADR-099/102). Pass --sandbox mock
+(fast, deterministic), --sandbox agent (executes the real surface code,
+still offline), or --sandbox llm-agent (genuine real-LLM signal, real API
+spend, ADR-273) for genuine evolutionary signal.

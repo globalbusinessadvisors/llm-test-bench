@@ -1,0 +1,1266 @@
+{
+  "am4BootRetry": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: timeout --kill-after=3 15 bash /home/ruv/work/research-lab-runtime-recovery-20261016/scripts/bootstrap-ruos.sh >/tmp/testbench-nov04-bootstrap.log 2>&1; echo BOOTSTRAP_EXIT=$?; tail -4 /tmp/testbench-nov04-bootstrap.log; pkg-config --modversion openssl; git -C /home/ruv/work/research-lab-runtime-recovery-20261016 rev-parse HEAD; timeout 6 git -C /home/ruv/work/research-lab-runtime-recovery-20261016 ls-remote origin refs/heads/main; ls /home/ruv/.local/share/llm-dev-ops-tools/node_modules/.bin/metaharness*; mkdir /tmp/testbench-nov04-claim && timeout 10 git clone --depth 1 --branch metaharness/test-bench-cli-discovery-2026-10-10 https://github.com/LLM-Dev-Ops/test-bench.git /tmp/testbench-nov04\n\nBOOTSTRAP_EXIT=0\n3.0.13\n-lssl -lcrypto \ncargo 1.99.1 (5f94df478 2026-08-27)\nrustc 1.99.1 (58cf8f9c3 2026-10-13)\n3.0.13\n6454d374a939f2b5f94709b6909f4251b7204252\n83c4850c04d6243c1f700ec4a6a0e406a7d7198a\trefs/heads/main\n/home/ruv/.local/share/llm-dev-ops-tools/node_modules/.bin/metaharness\n/home/ruv/.local/share/llm-dev-ops-tools/node_modules/.bin/metaharness-darwin\n/home/ruv/.local/share/llm-dev-ops-tools/node_modules/.bin/metaharness-redblue\nCloning into '/tmp/testbench-nov04'...\n\n✓ SUCCESS in 12s · 12 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-timeout-kill-after-3-15-bash-home-ruv-work-r-130815.log\n",
+    "timeoutSecs": 35
+  },
+  "am4Runtime": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: find /tmp /home/ruv/work -path '*/deps/libanyhow-*.rlib' -print -quit 2>/dev/null; cd /tmp/testbench-nov04 && timeout --kill-after=3 35 cargo test --workspace --locked -j2 >/tmp/testbench4-rust-baseline.log 2>&1; echo RUST_EXIT=$?; tail -8 /tmp/testbench4-rust-baseline.log; node /home/ruv/.local/share/llm-dev-ops-tools/node_modules/ruflo/bin/ruflo.js --version; node /home/ruv/.local/share/llm-dev-ops-tools/node_modules/ruflo/bin/ruflo.js swarm init --topology hierarchical --max-agents 1 --auto-scale false --with-permissions strict --format json\n\n/home/ruv/work/patch-cage-validate3/target/debug/deps/libanyhow-2af0cc7ddb15f3f7.rlib\nRUST_EXIT=124\n   Compiling tracing v0.1.41\n   Compiling getrandom v0.2.16\n   Compiling libm v0.2.15\n   Compiling serde_json v1.0.145\n   Compiling num-traits v0.2.19\n   Compiling anyhow v1.0.100\n   Compiling http v1.3.1\n   Compiling ahash v0.8.12\nruflo v3.56.3\n\n  Creating coordination topology...\n  Initializing memory namespace...\n  Setting up communication channels...\n\n+------------+----------------------------+\n| Property   | Value                      |\n+------------+----------------------------+\n| Swarm ID   | swarm-1793797769602-cnoc9e |\n| Topology   | hierarchical               |\n| Max Agents | 1                          |\n| Auto Scale | Disabled                   |\n| Protocol   | message-bus                |\n| V3 Mode    | Disabled                   |\n+------------+----------------------------+\n\n[OK] Swarm initialized successfully\n  Wrote permission manifest (preset: strict, 3 roles) → .swarm/permissions.jsonl\n  Audit trail seeded → .swarm/permission-audit.jsonl\n{\n  \"success\": true,\n  \"swarmId\": \"swarm-1793797769602-cnoc9e\",\n  \"topology\": \"hierarchical\",\n  \"strategy\": \"specialized\",\n  \"maxAgents\": 1,\n  \"initializedAt\": \"2026-11-04T13:09:29.602Z\",\n  \"config\": {\n    \"topology\": \"hierarchical\",\n    \"maxAgents\": 1,\n    \"strategy\": \"specialized\",\n    \"communicationProtocol\": \"message-bus\",\n    \"autoScaling\": false,\n    \"consensusMechanism\": \"majority\"\n  },\n  \"persisted\": true\n}\n[INFO] Started Ruflo background daemon for /tmp/testbench-nov04 (stop: ruflo daemon stop)\n[INFO] Initializing swarm...\n\n✓ SUCCESS in 35s · 49 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-find-tmp-home-ruv-work-path-deps-libanyhow-r-130853.log\n",
+    "timeoutSecs": 50
+  },
+  "am4NativeBaseline": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: cd /tmp/testbench-nov04 && git fetch --depth 2 origin metaharness/test-bench-cli-discovery-2026-10-10 && git merge --ff-only FETCH_HEAD && node scripts/probe-rust-model-specs.mjs . >/tmp/testbench4-baseline-probe.json; echo NATIVE_BASELINE_EXIT=$?; head -c 350 /tmp/testbench4-baseline-probe.json; node -e 'for(const n of [\"metaharness\",\"@metaharness/darwin\",\"@metaharness/flywheel\"])console.log(n,require(\"/home/ruv/.local/share/llm-dev-ops-tools/node_modules/\"+n+\"/package.json\").version)'\n\nUpdating ca4e93d..d307aab\nFast-forward\n scripts/probe-rust-model-specs.mjs    | 23 +++++++++++++++++++++++\n scripts/rust-model-spec-contract.json |  8 ++++++++\n 2 files changed, 31 insertions(+)\n create mode 100644 scripts/probe-rust-model-specs.mjs\n create mode 100644 scripts/rust-model-spec-contract.json\nNATIVE_BASELINE_EXIT=0\n{\"holdout\":[false,false,false,false,false,false,false],\"anchor\":[true,true,true,true,true,true,true,true],\"nativeSource\":\"fn parse_model_specs(models: &[String]) -> Result<Vec<(String, String)>> {\\n    let mut specs = Vec::new();\\n\\n    for model in models {\\n        let parts: Vec<&str> = model.split(':').collect();\\n        if parts.len() != 2 {\\metaharness 0.4.2\n@metaharness/darwin 0.10.3\n@metaharness/flywheel 0.1.12\nFrom https://github.com/LLM-Dev-Ops/test-bench\n * branch            metaharness/test-bench-cli-discovery-2026-10-10 -> FETCH_HEAD\n   ca4e93d..d307aab  metaharness/test-bench-cli-discovery-2026-10-10 -> origin/metaharness/test-bench-cli-discovery-2026-10-10\n\n✓ SUCCESS in 1s · 14 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-cd-tmp-testbench-nov04-git-fetch-depth-2-ori-131112.log\n",
+    "timeoutSecs": 35
+  },
+  "am4NativeCandidate": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: cd /tmp/testbench-nov04 && git fetch --depth 3 origin metaharness/test-bench-cli-discovery-2026-10-10 && git merge --ff-only FETCH_HEAD && git rev-parse HEAD && node scripts/probe-rust-model-specs.mjs . >/tmp/testbench4-candidate-probe.json; echo NATIVE_EXIT=$?; head -c 200 /tmp/testbench4-candidate-probe.json; df -h /tmp /home/ruv; cd /tmp/testbench-nov04 && timeout --kill-after=3 35 npm ci --ignore-scripts --no-audit --no-fund >/tmp/testbench4-npm-ci.log 2>&1; echo NPM_CI_EXIT=$?\n\nUpdating d307aab..1faca92\nFast-forward\n .github/workflows/model-spec-contract.yml | 20 ++++++++++++++++\n cli/src/commands/compare.rs               | 38 +++++++++++++++++++++++++++----\n docs/sdk/model-identifiers.md             | 11 +++++++++\n scripts/probe-rust-model-specs.mjs        |  6 ++++-\n 4 files changed, 69 insertions(+), 6 deletions(-)\n create mode 100644 .github/workflows/model-spec-contract.yml\n1faca92c0313af326912cd1b39566d2b97fb7b31\nNATIVE_EXIT=0\n{\"holdout\":[true,true,true,true,true,true,true],\"anchor\":[true,true,true,true,true,true,true,true],\"nativeSource\":\"fn parse_model_specs(models: &[String]) -> Result<Vec<(String, String)>> {\\n    let mFilesystem      Size  Used Avail Use% Mounted on\nnone            7.8G  448M  7.0G   6% /\n/dev/vdc         99G   90G  4.7G  96% /home/ruv\nNPM_CI_EXIT=0\nFrom https://github.com/LLM-Dev-Ops/test-bench\n * branch            metaharness/test-bench-cli-discovery-2026-10-10 -> FETCH_HEAD\n   d307aab..1faca92  metaharness/test-bench-cli-discovery-2026-10-10 -> origin/metaharness/test-bench-cli-discovery-2026-10-10\n\n✓ SUCCESS in 8s · 17 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-cd-tmp-testbench-nov04-git-fetch-depth-3-ori-131246.log\n",
+    "timeoutSecs": 45
+  },
+  "am4Agent": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: cd /tmp/testbench-nov04 && timeout --kill-after=3 15 node --input-type=module -e 'const m=await import(\"/home/ruv/.local/share/llm-dev-ops-tools/node_modules/@claude-flow/cli/dist/src/mcp-tools/agent-tools.js\");const a=Object.values(m).filter(Array.isArray).flat();const t=n=>a.find(x=>x.name===n);const id=\"testbench-nov04-verifier\";try{console.log(JSON.stringify(await t(\"agent_spawn\").handler({agentType:\"tester\",agentId:id,model:\"inherit\",task:\"Verify public Rust parser contract summary\"})));console.log(JSON.stringify(await t(\"agent_execute\").handler({agentId:id,prompt:\"Summarize only: production Rust parser probe improves seven cases from failing to passing; eight anchors retained. No invented workspace results or tools.\",maxTokens:64,temperature:0})));}finally{console.log(JSON.stringify(await t(\"agent_terminate\").handler({agentId:id})));}'\n\n{\"success\":true,\"agentId\":\"testbench-nov04-verifier\",\"agentType\":\"tester\",\"model\":\"inherit\",\"modelRoutedBy\":\"explicit\",\"status\":\"registered\",\"createdAt\":\"2026-11-04T13:13:26.918Z\",\"note\":\"Agent registered for coordination. Three execution paths: (1) call agent_execute(agentId, prompt) — direct LLM call via Anthropic Messages API (requires ANTHROPIC_API_KEY); (2) Claude Code Task tool — spawns a real subagent; (3) claude -p — headless background instance.\"}\n{\"success\":false,\"agentId\":\"testbench-nov04-verifier\",\"model\":\"claude-sonnet-5\",\"error\":\"No LLM provider configured. Set ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN (Tier-3), OPENROUTER_API_KEY (#2042), or OLLAMA_API_KEY (Tier-2 — #1725).\",\"durationMs\":6,\"remediation\":\"Set one of ANTHROPIC_API_KEY, OPENROUTER_API_KEY (+ optional OPENROUTER_BASE_URL), or OLLAMA_API_KEY. Or set RUFLO_PROVIDER=openrouter|ollama to force a specific provider.\"}\n{\"success\":true,\"agentId\":\"testbench-nov04-verifier\",\"terminated\":true,\"terminatedAt\":\"2026-11-04T13:13:26.937Z\"}\n\n✓ SUCCESS in 0s · 3 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-cd-tmp-testbench-nov04-timeout-kill-after-3--131326.log\n",
+    "timeoutSecs": 20
+  },
+  "am4MetaDarwin": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: cd /tmp/testbench-nov04 && /home/ruv/.local/share/llm-dev-ops-tools/node_modules/.bin/metaharness score . --json >/tmp/testbench4-meta.json; echo META_EXIT=$?; timeout --kill-after=3 35 /home/ruv/.local/share/llm-dev-ops-tools/node_modules/.bin/metaharness-darwin evolve . --generations 1 --children 1 --concurrency 1 --seed 2026110408 --risk-budget 0 --sandbox real --mutator deterministic >/tmp/testbench4-darwin.log 2>&1; echo DARWIN_EXIT=$?; tail -10 /tmp/testbench4-darwin.log\n\nMETA_EXIT=0\nDARWIN_EXIT=124\nnote: --sandbox real (the default) scores variants by this repo's own test\ncommand, which cannot distinguish between mutated harness surfaces — every\nvariant will score identically and evolution will not converge on anything\n(see README \"The evaluation substrate\", ADR-099/102). Pass --sandbox mock\n(fast, deterministic), --sandbox agent (executes the real surface code,\nstill offline), or --sandbox llm-agent (genuine real-LLM signal, real API\nspend, ADR-273) for genuine evolutionary signal.\n\n✓ SUCCESS in 35s · 9 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-cd-tmp-testbench-nov04-home-ruv-local-share--131327.log\n",
+    "timeoutSecs": 45
+  },
+  "am4Flywheel": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: cd /tmp/testbench-nov04 && git worktree add --detach /tmp/testbench-nov04-baseline d307aaba9febaf324147719a79528683b0c5536e && git fetch origin metaharness/evidence-testbench-20261104 && git worktree add --detach /tmp/testbench-nov04-evidence FETCH_HEAD && node /tmp/testbench-nov04-evidence/scripts/evaluate-rust-model-specs.mjs /tmp/testbench-nov04-baseline /tmp/testbench-nov04 /home/ruv/.local/share/llm-dev-ops-tools /tmp/testbench4-flywheel.json >/tmp/testbench4-flywheel.log 2>&1; echo FLYWHEEL_EXIT=$?; tail -3 /tmp/testbench4-flywheel.log\n\nHEAD is now at d307aab test(cli): freeze native model-spec parser contract\nHEAD is now at aa184a0 test(metaharness): retain bounded native parser evaluator\nFLYWHEEL_EXIT=0\n{\"benchmark\":{\"d307aaba9febaf324147719a79528683b0c5536e\":{\"medianMs\":757.7188459999998,\"holdouts\":0,\"anchors\":40},\"1faca92c0313af326912cd1b39566d2b97fb7b31\":{\"medianMs\":825.6874560000001,\"holdouts\":35,\"anchors\":40}},\"replay\":{\"pass\":true,\"checks\":{\"receipts\":true,\"reachesRoot\":true,\"contiguousParents\":true,\"allPromoted\":true,\"gateUnchanged\":true,\"gateReExecutes\":true,\"allCommitsReceipts\":true,\"sealedFieldsAuthentic\":true},\"failures\":[],\"chainSummary\":\"gen0(root)\"},\"verifiedImprovements\":0}\nPreparing worktree (detached HEAD d307aab)\nFrom https://github.com/LLM-Dev-Ops/test-bench\n * branch            metaharness/evidence-testbench-20261104 -> FETCH_HEAD\nPreparing worktree (detached HEAD aa184a0)\n\n✓ SUCCESS in 10s · 8 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-cd-tmp-testbench-nov04-git-worktree-add-deta-131511.log\n",
+    "timeoutSecs": 45
+  },
+  "am4RustChecks": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: cd /tmp/testbench-nov04 && timeout --kill-after=3 35 cargo test --workspace --locked -j2 >/tmp/testbench4-rust-candidate.log 2>&1; echo RUST_TEST_EXIT=$?; tail -7 /tmp/testbench4-rust-candidate.log; cargo fmt --all -- --check >/tmp/testbench4-rust-fmt.log 2>&1; echo FMT_EXIT=$?; timeout --kill-after=3 8 cargo audit --no-fetch --json >/tmp/testbench4-rust-audit.json 2>/tmp/testbench4-rust-audit.err; echo AUDIT_EXIT=$?; python3 -c 'import json; p=json.load(open(\"/tmp/testbench4-rust-audit.json\")); print(p[\"vulnerabilities\"][\"count\"])'; git -C /home/ruv/.cargo/advisory-db rev-parse HEAD; git -C /home/ruv/.cargo/advisory-db log -1 --format=%cI\n\nRUST_TEST_EXIT=124\n   Compiling stable_deref_trait v1.2.1\n   Compiling cpufeatures v0.2.17\n   Compiling getrandom v0.3.4\n   Compiling cfg-if v1.0.4\n   Compiling linux-raw-sys v0.11.0\n   Compiling yoke v0.8.1\n   Compiling rand_chacha v0.3.1\nFMT_EXIT=1\nAUDIT_EXIT=1\n77\n6c5fedf8ff03c485ed674d8f941e0180f3f72d70\n2026-11-03T10:44:19+01:00\n\n✓ SUCCESS in 36s · 13 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-cd-tmp-testbench-nov04-timeout-kill-after-3--131554.log\n",
+    "timeoutSecs": 50
+  },
+  "am4BuildClippyKernel": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: cd /tmp/testbench-nov04 && timeout --kill-after=3 20 cargo clippy --workspace --locked -j2 -- -D warnings >/tmp/testbench4-clippy.log 2>&1; echo CLIPPY_EXIT=$?; tail -6 /tmp/testbench4-clippy.log; timeout --kill-after=3 20 cargo build --workspace --locked -j2 >/tmp/testbench4-rust-build.log 2>&1; echo BUILD_EXIT=$?; tail -5 /tmp/testbench4-rust-build.log; python3 /home/ruv/work/research-lab-runtime-recovery-20261016/scripts/offline-exec.py python3 -c 'import socket,errno,subprocess,sys; p=\"import socket,errno\\nfor f in (socket.AF_INET,socket.AF_INET6):\\n try: socket.socket(f); raise AssertionError(\\\"socket allowed\\\")\\n except OSError as e: assert e.errno==errno.EPERM\\nprint(\\\"IPv4/IPv6 denied\\\")\";exec(p);subprocess.run([sys.executable,\"-c\",p],check=True);print(\"Kernel denial inherited by child\")'\n\nCLIPPY_EXIT=124\n   Compiling regex v1.12.2\n    Checking http-body v1.0.1\n   Compiling displaydoc v0.2.5\n    Checking byteorder v1.5.0\n    Checking try-lock v0.2.5\n    Checking want v0.3.1\nBUILD_EXIT=124\n   Compiling rand v0.8.5\n   Compiling aho-corasick v1.1.4\n   Compiling linux-raw-sys v0.11.0\n   Compiling regex-automata v0.4.13\n   Compiling rustix v1.1.2\nIPv4/IPv6 denied\nIPv4/IPv6 denied\nKernel denial inherited by child\n\n✓ SUCCESS in 40s · 16 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-cd-tmp-testbench-nov04-timeout-kill-after-3--131756.log\n",
+    "timeoutSecs": 50
+  },
+  "am4Learning": {
+    "completionVerified": true,
+    "completionVersion": 1,
+    "exitCode": 0,
+    "machineId": "8ee959f7363638",
+    "note": "Full shell access on your desktop. The ADR-043 literal filter catches obvious mistakes but is not a sandbox; the run is audited. Output is capped to the executor head; completionVerified requires executor-owned structured completion. Legacy completion, timeout, transport errors and signal termination have no verified exitCode.",
+    "status": "ok",
+    "stdout": "▶ run: cd /tmp/testbench-nov04 && RUFLO_MODEL_DIR=/home/ruv/.cache/llm-dev-ops-models timeout --kill-after=3 40 python3 /home/ruv/work/research-lab-runtime-recovery-20261016/scripts/offline-exec.py node --import /home/ruv/work/research-lab-runtime-recovery-20261016/scripts/ruflo-local-model.mjs /home/ruv/.local/share/llm-dev-ops-tools/node_modules/ruflo/bin/ruflo.js hooks post-task --task-id testbench-rust-model-specs-20261104 --success false --quality 0.8 --agent codex --task 'Production Rust parser preserves model tags and rejects malformed segments; native contract 0 of 7 to 7 of 7 with 8 anchors; 455 SDK assertions retained; full workspace security coverage and Ruflo worker execution blocked; not merged' --store-results --format json >/tmp/testbench4-learning.log 2>&1; echo LEARNING_EXIT=$?; tail -35 /tmp/testbench4-learning.log; node -p 'require(\"/home/ruv/.local/share/llm-dev-ops-tools/node_modules/@huggingface/transformers/package.json\").version'\n\nLEARNING_EXIT=0\nOffline local MiniLM model verified: 384 dimensions; remote loading disabled\n[INFO] Recording outcome for task: testbench-rust-model-specs-20261104\nTransformers.js loaded: Xenova/all-MiniLM-L6-v2\n{\n  \"taskId\": \"testbench-rust-model-specs-20261104\",\n  \"success\": false,\n  \"duration\": 1034,\n  \"learningUpdates\": {\n    \"patternsUpdated\": 2,\n    \"newPatterns\": null,\n    \"trajectoryId\": null,\n    \"controller\": \"intelligence+bridge-store\",\n    \"outcomePersisted\": true,\n    \"available\": true\n  },\n  \"trajectory\": {\n    \"recorded\": true\n  },\n  \"quality\": 0.8,\n  \"pheromone\": {\n    \"active\": false,\n    \"reason\": \"no running pheromone-adaptive swarm\"\n  },\n  \"feedback\": {\n    \"recorded\": true,\n    \"controller\": \"intelligence+bridge-store\",\n    \"updates\": 2\n  },\n  \"timestamp\": \"2026-11-04T13:17:25.933Z\"\n}\n4.3.1\n\n✓ SUCCESS in 2s · 32 lines\n📝 transcript: /home/ruv/.ruos/activity/2026-11-04/run-cd-tmp-testbench-nov04-ruflo-model-dir-home--131723.log\n",
+    "timeoutSecs": 50
+  },
+  "am4CIJobs": {
+    "total_count": 11,
+    "jobs": [
+      {
+        "id": 126595591589,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdea9tpQ",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595591589",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126595591589",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-04T13:13:49Z",
+        "started_at": "2026-11-04T13:13:51Z",
+        "completed_at": "2026-11-04T13:15:00Z",
+        "name": "Test (Node 18)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:52Z"
+          },
+          {
+            "name": "Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:53Z"
+          },
+          {
+            "name": "Setup Node.js 18",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:58Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:13:58Z",
+            "completed_at": "2026-11-04T13:14:51Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-04T13:14:51Z",
+            "completed_at": "2026-11-04T13:14:56Z"
+          },
+          {
+            "name": "Upload test results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-04T13:14:56Z",
+            "completed_at": "2026-11-04T13:14:57Z"
+          },
+          {
+            "name": "Post Setup Node.js 18",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-04T13:14:57Z",
+            "completed_at": "2026-11-04T13:14:57Z"
+          },
+          {
+            "name": "Post Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-11-04T13:14:57Z",
+            "completed_at": "2026-11-04T13:14:57Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-11-04T13:14:57Z",
+            "completed_at": "2026-11-04T13:14:57Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595591589",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000036161,
+        "runner_name": "GitHub Actions 1000036161",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126595591760,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdea9uUA",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595591760",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126595591760",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-04T13:13:49Z",
+        "started_at": "2026-11-04T13:13:51Z",
+        "completed_at": "2026-11-04T13:14:52Z",
+        "name": "Test (Node 20)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:53Z"
+          },
+          {
+            "name": "Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:54Z"
+          },
+          {
+            "name": "Setup Node.js 20",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:13:54Z",
+            "completed_at": "2026-11-04T13:13:58Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:13:58Z",
+            "completed_at": "2026-11-04T13:14:43Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-04T13:14:43Z",
+            "completed_at": "2026-11-04T13:14:48Z"
+          },
+          {
+            "name": "Upload test results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-04T13:14:48Z",
+            "completed_at": "2026-11-04T13:14:50Z"
+          },
+          {
+            "name": "Post Setup Node.js 20",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-04T13:14:50Z",
+            "completed_at": "2026-11-04T13:14:50Z"
+          },
+          {
+            "name": "Post Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-11-04T13:14:50Z",
+            "completed_at": "2026-11-04T13:14:50Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-11-04T13:14:50Z",
+            "completed_at": "2026-11-04T13:14:50Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595591760",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000036160,
+        "runner_name": "GitHub Actions 1000036160",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126595591891,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdea9u0w",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595591891",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126595591891",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-04T13:13:49Z",
+        "started_at": "2026-11-04T13:13:51Z",
+        "completed_at": "2026-11-04T13:14:54Z",
+        "name": "Test (Node 22)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:53Z"
+          },
+          {
+            "name": "Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:54Z"
+          },
+          {
+            "name": "Setup Node.js 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:13:54Z",
+            "completed_at": "2026-11-04T13:13:56Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:13:56Z",
+            "completed_at": "2026-11-04T13:14:45Z"
+          },
+          {
+            "name": "Run tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-04T13:14:45Z",
+            "completed_at": "2026-11-04T13:14:50Z"
+          },
+          {
+            "name": "Upload test results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-04T13:14:50Z",
+            "completed_at": "2026-11-04T13:14:52Z"
+          },
+          {
+            "name": "Post Setup Node.js 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-04T13:14:52Z",
+            "completed_at": "2026-11-04T13:14:52Z"
+          },
+          {
+            "name": "Post Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-11-04T13:14:52Z",
+            "completed_at": "2026-11-04T13:14:52Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-11-04T13:14:52Z",
+            "completed_at": "2026-11-04T13:14:52Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595591891",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000036158,
+        "runner_name": "GitHub Actions 1000036158",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126595591986,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdea9vMg",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595591986",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126595591986",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-11-04T13:13:49Z",
+        "started_at": "2026-11-04T13:13:51Z",
+        "completed_at": "2026-11-04T13:15:08Z",
+        "name": "Production Dependency Security",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:13:51Z",
+            "completed_at": "2026-11-04T13:13:52Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:53Z"
+          },
+          {
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:57Z"
+          },
+          {
+            "name": "Fingerprint committed dependency resolution",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:13:57Z",
+            "completed_at": "2026-11-04T13:13:57Z"
+          },
+          {
+            "name": "Run npm ci --ignore-scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-04T13:13:57Z",
+            "completed_at": "2026-11-04T13:15:05Z"
+          },
+          {
+            "name": "Reject high and critical production advisories",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 6,
+            "started_at": "2026-11-04T13:15:05Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          },
+          {
+            "name": "Verify native HTTP proxy trust boundary",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-11-04T13:15:06Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          },
+          {
+            "name": "Verify dependency lock unchanged",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-04T13:15:06Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15,
+            "started_at": "2026-11-04T13:15:06Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-11-04T13:15:06Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-11-04T13:15:06Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595591986",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000036156,
+        "runner_name": "GitHub Actions 1000036156",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126595591989,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdea9vNQ",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595591989",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126595591989",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-04T13:13:49Z",
+        "started_at": "2026-11-04T13:13:51Z",
+        "completed_at": "2026-11-04T13:15:02Z",
+        "name": "Build Package",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:13:51Z",
+            "completed_at": "2026-11-04T13:13:52Z"
+          },
+          {
+            "name": "Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:53Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:58Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:13:58Z",
+            "completed_at": "2026-11-04T13:14:56Z"
+          },
+          {
+            "name": "Build package",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-04T13:14:56Z",
+            "completed_at": "2026-11-04T13:14:58Z"
+          },
+          {
+            "name": "Check bundle size",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-11-04T13:14:58Z",
+            "completed_at": "2026-11-04T13:14:58Z"
+          },
+          {
+            "name": "Upload build artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-04T13:14:58Z",
+            "completed_at": "2026-11-04T13:14:59Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-11-04T13:14:59Z",
+            "completed_at": "2026-11-04T13:14:59Z"
+          },
+          {
+            "name": "Post Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-11-04T13:14:59Z",
+            "completed_at": "2026-11-04T13:15:00Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-11-04T13:15:00Z",
+            "completed_at": "2026-11-04T13:15:00Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595591989",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000036157,
+        "runner_name": "GitHub Actions 1000036157",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126595591995,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdea9vOw",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595591995",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126595591995",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-04T13:13:49Z",
+        "started_at": "2026-11-04T13:13:51Z",
+        "completed_at": "2026-11-04T13:15:09Z",
+        "name": "Check Code Formatting",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:53Z"
+          },
+          {
+            "name": "Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:55Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:13:55Z",
+            "completed_at": "2026-11-04T13:14:01Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:14:01Z",
+            "completed_at": "2026-11-04T13:15:05Z"
+          },
+          {
+            "name": "Check formatting with Prettier",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-04T13:15:05Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-04T13:15:06Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          },
+          {
+            "name": "Post Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-04T13:15:06Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-04T13:15:07Z",
+            "completed_at": "2026-11-04T13:15:07Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595591995",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000036162,
+        "runner_name": "GitHub Actions 1000036162",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126595592081,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdea9vkQ",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595592081",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126595592081",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-04T13:13:49Z",
+        "started_at": "2026-11-04T13:13:51Z",
+        "completed_at": "2026-11-04T13:14:45Z",
+        "name": "TypeScript Type Check",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:52Z"
+          },
+          {
+            "name": "Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:53Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:59Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:13:59Z",
+            "completed_at": "2026-11-04T13:14:42Z"
+          },
+          {
+            "name": "Run type check",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-04T13:14:42Z",
+            "completed_at": "2026-11-04T13:14:43Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-04T13:14:43Z",
+            "completed_at": "2026-11-04T13:14:43Z"
+          },
+          {
+            "name": "Post Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-04T13:14:43Z",
+            "completed_at": "2026-11-04T13:14:43Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-04T13:14:43Z",
+            "completed_at": "2026-11-04T13:14:43Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595592081",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000036159,
+        "runner_name": "GitHub Actions 1000036159",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126595592158,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdea9v3g",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595592158",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126595592158",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-11-04T13:13:49Z",
+        "started_at": "2026-11-04T13:13:51Z",
+        "completed_at": "2026-11-04T13:14:54Z",
+        "name": "Code Coverage",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:53Z"
+          },
+          {
+            "name": "Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:54Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:13:54Z",
+            "completed_at": "2026-11-04T13:13:59Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:13:59Z",
+            "completed_at": "2026-11-04T13:14:43Z"
+          },
+          {
+            "name": "Run tests with coverage",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 5,
+            "started_at": "2026-11-04T13:14:43Z",
+            "completed_at": "2026-11-04T13:14:50Z"
+          },
+          {
+            "name": "Upload coverage to Codecov",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-11-04T13:14:50Z",
+            "completed_at": "2026-11-04T13:14:50Z"
+          },
+          {
+            "name": "Check coverage threshold",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-11-04T13:14:50Z",
+            "completed_at": "2026-11-04T13:14:50Z"
+          },
+          {
+            "name": "Upload coverage reports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-04T13:14:50Z",
+            "completed_at": "2026-11-04T13:14:52Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15,
+            "started_at": "2026-11-04T13:14:52Z",
+            "completed_at": "2026-11-04T13:14:52Z"
+          },
+          {
+            "name": "Post Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-11-04T13:14:52Z",
+            "completed_at": "2026-11-04T13:14:52Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-11-04T13:14:52Z",
+            "completed_at": "2026-11-04T13:14:52Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595592158",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000036163,
+        "runner_name": "GitHub Actions 1000036163",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126595592427,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdea9w6w",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595592427",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126595592427",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-04T13:13:49Z",
+        "started_at": "2026-11-04T13:13:51Z",
+        "completed_at": "2026-11-04T13:15:03Z",
+        "name": "Lint Code",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:13:52Z",
+            "completed_at": "2026-11-04T13:13:53Z"
+          },
+          {
+            "name": "Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:13:53Z",
+            "completed_at": "2026-11-04T13:13:55Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:13:55Z",
+            "completed_at": "2026-11-04T13:14:00Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:14:00Z",
+            "completed_at": "2026-11-04T13:14:57Z"
+          },
+          {
+            "name": "Run ESLint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-04T13:14:57Z",
+            "completed_at": "2026-11-04T13:15:00Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-04T13:15:00Z",
+            "completed_at": "2026-11-04T13:15:00Z"
+          },
+          {
+            "name": "Post Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-11-04T13:15:00Z",
+            "completed_at": "2026-11-04T13:15:00Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-04T13:15:00Z",
+            "completed_at": "2026-11-04T13:15:00Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595592427",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000036164,
+        "runner_name": "GitHub Actions 1000036164",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126596232891,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdebk2uw",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126596232891",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126596232891",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-04T13:15:02Z",
+        "started_at": "2026-11-04T13:15:04Z",
+        "completed_at": "2026-11-04T13:16:25Z",
+        "name": "Integration Tests",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:15:05Z",
+            "completed_at": "2026-11-04T13:15:06Z"
+          },
+          {
+            "name": "Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:15:06Z",
+            "completed_at": "2026-11-04T13:15:07Z"
+          },
+          {
+            "name": "Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:15:07Z",
+            "completed_at": "2026-11-04T13:15:12Z"
+          },
+          {
+            "name": "Install dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:15:12Z",
+            "completed_at": "2026-11-04T13:16:22Z"
+          },
+          {
+            "name": "Download build artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-11-04T13:16:22Z",
+            "completed_at": "2026-11-04T13:16:22Z"
+          },
+          {
+            "name": "Run integration tests",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-11-04T13:16:22Z",
+            "completed_at": "2026-11-04T13:16:22Z"
+          },
+          {
+            "name": "Post Setup Node.js",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-11-04T13:16:22Z",
+            "completed_at": "2026-11-04T13:16:23Z"
+          },
+          {
+            "name": "Post Checkout code",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-11-04T13:16:23Z",
+            "completed_at": "2026-11-04T13:16:23Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-11-04T13:16:23Z",
+            "completed_at": "2026-11-04T13:16:23Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126596232891",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000036165,
+        "runner_name": "GitHub Actions 1000036165",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 126596960810,
+        "run_id": 41836050227,
+        "workflow_name": "CI",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050227",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdecRSKg",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126596960810",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050227/job/126596960810",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-11-04T13:16:25Z",
+        "started_at": "2026-11-04T13:16:27Z",
+        "completed_at": "2026-11-04T13:16:29Z",
+        "name": "CI Success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:16:28Z",
+            "completed_at": "2026-11-04T13:16:28Z"
+          },
+          {
+            "name": "Check all jobs",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 2,
+            "started_at": "2026-11-04T13:16:28Z",
+            "completed_at": "2026-11-04T13:16:28Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:16:28Z",
+            "completed_at": "2026-11-04T13:16:28Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126596960810",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000036166,
+        "runner_name": "GitHub Actions 1000036166",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "am4NativeCIJobs": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 126595108540,
+        "run_id": 41836050355,
+        "workflow_name": "Native Rust Model Spec Contract",
+        "head_branch": "metaharness/test-bench-cli-discovery-2026-10-10",
+        "run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/runs/41836050355",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOQOxukc8AAAAdeagOvA",
+        "head_sha": "1faca92c0313af326912cd1b39566d2b97fb7b31",
+        "url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/actions/jobs/126595108540",
+        "html_url": "https://github.com/LLM-Dev-Ops/test-bench/actions/runs/41836050355/job/126595108540",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-11-04T13:12:52Z",
+        "started_at": "2026-11-04T13:12:54Z",
+        "completed_at": "2026-11-04T13:13:10Z",
+        "name": "native-parser",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-11-04T13:12:55Z",
+            "completed_at": "2026-11-04T13:12:56Z"
+          },
+          {
+            "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-11-04T13:12:56Z",
+            "completed_at": "2026-11-04T13:12:57Z"
+          },
+          {
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-11-04T13:12:57Z",
+            "completed_at": "2026-11-04T13:13:00Z"
+          },
+          {
+            "name": "Compile and execute production parser contract",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-11-04T13:13:00Z",
+            "completed_at": "2026-11-04T13:13:08Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-11-04T13:13:08Z",
+            "completed_at": "2026-11-04T13:13:08Z"
+          },
+          {
+            "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-11-04T13:13:08Z",
+            "completed_at": "2026-11-04T13:13:09Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-11-04T13:13:09Z",
+            "completed_at": "2026-11-04T13:13:09Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/LLM-Dev-Ops/test-bench/check-runs/126595108540",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000036154,
+        "runner_name": "GitHub Actions 1000036154",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "am4NativeLog": "2026-11-04T13:13:00.7859148Z \u001b[36;1mnode --input-type=module -e 'import fs from \"node:fs\"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+\"/model-spec-result.json\")); if(r.holdout.length!==7||r.anchor.length!==8||![...r.holdout,...r.anchor].every(Boolean))process.exit(1); console.log(\"7 holdouts and 8 anchors passed\")'\u001b[0m\n2026-11-04T13:13:08.8155191Z 7 holdouts and 8 anchors passed",
+  "am4SecurityLog": "2026-11-04T13:13:57.2888476Z (node:2308) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n2026-11-04T13:14:01.1063138Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n2026-11-04T13:15:05.5540384Z 40 vulnerabilities (19 moderate, 17 high, 4 critical)\n2026-11-04T13:15:06.4005877Z 9 vulnerabilities (6 moderate, 3 high)\n2026-11-04T13:15:06.4080129Z ##[error]Process completed with exit code 1."
+}
